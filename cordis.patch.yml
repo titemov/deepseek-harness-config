@@ -1,0 +1,64 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      lmstudio:
+        displayName: lmstudio
+        api: openai-completions
+        baseURL: http://192.168.0.180:1234/v1
+        models:
+          - id: gemma-4-12b-qat
+            name: gemma-4-12b-qat
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+            contextWindow: 32768
+            maxTokens: 8192
+          - id: text-embedding-nomic-embed-text-v1.5
+            name: text-embedding-nomic-embed-text-v1.5
+        apiKeyEnv: LMSTUDIO_API_KEY
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  disabled: true
+  config:
+    models: []
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: lmstudio
+    model: gemma-4-12b-qat
+    reasoningEffort: off
+- id: context-budget
+  config:
+    providers:
+      lmstudio:
+        hardCeilingTokens: 24000
+        retainTokens: 8000
+        action: compact
+        maxTfftMs: 180000
+        maxColdPrefillMs: 600000
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  config:
+    modelPolicies:
+      - provider: lmstudio
+        model: gemma-4-12b-qat
+        thresholdRatio: 0.65 
+        headroomTokens: 4096 
+        retainTokens: 6000 
+        maxTokens: 8192 
+        summaryReasoningEffort: none
+        summarizationProvider: lmstudio
+        summarizationModel: gemma-4-12b-qat
